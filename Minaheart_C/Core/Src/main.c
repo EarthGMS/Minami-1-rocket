@@ -32,7 +32,13 @@ volatile int16_t accel_raw[3] = {0};
 volatile float gyro_dps[3] = {0.0f};
 volatile float accel_g[3] = {0.0f};
 
+volatile uint8_t bmp580_chip_id = 0;
+volatile uint8_t bmp580_osr = 0;
+volatile uint8_t bmp580_odr = 0;
+
 volatile double altitude;
+double rawPressure;
+int failure_detected;
 
 // ค่าหลังกรองสัญญาณและมุมเอียงของจรวด (ดูใน Live Expressions)
 volatile float accel_lpf[3] = {0.0f, 0.0f, 1.0f};
@@ -210,7 +216,6 @@ static void MX_TIM2_Init(void);
 
 int main(void)
 {
-  myprintf("Minaheart initialization!");
 
   //Hardware initialization
   HAL_Init();
@@ -226,56 +231,41 @@ int main(void)
 
  uint32_t last_display_tick = 0;
 
-  //Servo1_RunTest(); /* Does not return. */
-
-  /*
-
-  //LoRa initialization (wait for test)
-  myprintf("\r\n[LoRa] Starting SPI3\r\n");
-  HAL_GPIO_WritePin(LoRa_CS_GPIO_Port, LoRa_CS_Pin, GPIO_PIN_SET);
-  LoRa_Status status = LoRa_Init();
-  uint8_t version = LoRa_ReadVersion();
-  myprintf("[LoRa] RegVersion=0x%02X, expected 0x12\r\n", (unsigned)version);
-
-  if (status != LORA_OK || version != 0x12)
-  {
-    myprintf("[LoRa] Init failed (status=%d)\r\n", (int)status);
-  }
-  uint8_t payload[255];
-  uint8_t length;
-  LoRa_StartReceive();// */
-
-  //BMI160 initialization
-
-
   //BMP580 initialization (wait for test)
   HAL_Delay(10);                       		// Wait 10 ms to let the sensor finish powering up
   bmp580_read_reg(0x01, hspi1);               // Dummy read of CHIP_ID: toggles CS low so the sensor locks into SPI mode (result ignored)
+  HAL_Delay(10);
+  bmp580_chip_id = bmp580_read_reg(0x01, hspi1);
   bmp580_write_reg(0x31, 0x02, &hspi1);		// IIR filter coefficient set to 3 (Balanced response rate vs noise rejection)
-  bmp580_write_reg(0x36, 0x7B, &hspi1); 		// Enable pressure, OSR pressure x128, OSR temperature x8
+  bmp580_write_reg(0x36, 0x40, &hspi1); 		// Disable sampling mode and stuff
   bmp580_write_reg(0x37, 0x03, &hspi1); 		// Run in continuous sampling mode
   HAL_Delay(10);
   initialPressure = BMP580_readPressure(hspi1); //Setup the start pressure for starting altitude
 
-  //MicroSD initialization
 
-
-  //Print starting text
   snprintf(buffer_main, sizeof(buffer_main), "-----------------------MINAHEART FLIGHT COMPUTER-----------------------\n");
   HAL_UART_Transmit(&huart1, (uint8_t*)buffer_main, sizeof(buffer_main), 100);
 
-  /* Added or edited by ChatGPT */
+  //LoRa initialization (wait for test)
+    myprintf("\r\n[LoRa] Starting SPI3\r\n");
+    HAL_GPIO_WritePin(LoRa_CS_GPIO_Port, LoRa_CS_Pin, GPIO_PIN_SET);
+    LoRa_Status status = LoRa_Init();
+    uint8_t version = LoRa_ReadVersion();
+    myprintf("[LoRa] RegVersion=0x%02X, expected 0x12\r\n", (unsigned)version);
 
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+    if (status != LORA_OK || version != 0x12)
+    {
+      myprintf("[LoRa] Init failed (status=%d)\r\n", (int)status);
+    }
+    uint8_t payload[255];
+    uint8_t length;
+    LoRa_StartReceive();
 
-
-  // Test counterclockwise rotation
+    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
 
   while (1)
   {
 
-	  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_2, 1250U);
-	 Servo1_SetServoAngle(&htim2, TIM_CHANNEL_1, 150);
 	  leg1 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_14);
 	  leg2 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_15);
 	  leg3 = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11);
@@ -296,48 +286,30 @@ int main(void)
 	          HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
 	          HAL_Delay(500);
 	      }
-	    }
-	    /* USER CODE END 3 */
 
-	  //Polling for data from groud station (wait for test)
-	  /*LoRa_receiveConfigData();
-	*/
-	  //Polling for height (wait for test)
-	  double rawPressure = BMP580_readPressure(hspi1);	// 1. Read the raw pressure
-	  altitude = pressure_to_altitude(rawPressure, initialPressure); // 2. Calculate raw altitude into altitude
-	  snprintf(live_text, sizeof(live_text), "Altitude:%.2f m",
-	  	                       altitude);
-
-	  //double mockupalt = 0.3;
-	  //Calculate an angle for rotation (wait for test)
-	  //int ang = 1.35*(altitude*100);
-	 // int pulse = 1000 + (ang/180)*1000;
-	  //__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 1500UL); //set servos using the same PWM
-
-	  //Send data via LoRa
-	  //snprintf((char *)message, sizeof(message), "LoRa test");
-	  //LoRa_Send(message, sizeof(message) - 1U, 1000U);
-
-	  /*
-	  //Check if height is less than 0.5 m, enter the landing check
-	  if(altitude > 0.5){
-		  return 0;
+	  if(roll_deg > 45 || pitch_deg > 45 || tilt_deg > 45){
+		  Servo1_SetServoAngle(&htim2, TIM_CHANNEL_1, 10);
+		  failure_detected = 1;
+	  }
+	  else{
+		  Servo1_SetServoAngle(&htim2, TIM_CHANNEL_1, 10);
 	  }
 
-	  //Check if the landing is all successful or not, if not, mission failure, if yes, mission successful
-	  if(altitude <= 0.5){
-		  if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11) && HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_12) && HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_14) && HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_15)){
-			  snprintf((char *)message, sizeof(message), "Mission success");
-			  LoRa_Send(message, sizeof(message) - 1U, 1000U);
-		  }
-		  else{
-			  snprintf((char *)message, sizeof(message), "Mission fails");
-			  LoRa_Send(message, sizeof(message) - 1U, 1000U);
-		  }
-	  }*/
+	  	  rawPressure = BMP580_readPressure(hspi1);	// 1. Read the raw pressure
+	  	  altitude = pressure_to_altitude(rawPressure, initialPressure); // 2. Calculate raw altitude into altitude
+
+	  }
+
+  	  //Send result via LoRa
+
+  		snprintf((char *)message, sizeof(message), "Altitude : .%2f", altitude);
+  		snprintf((char *)message, sizeof(message), "R:%.2f P:%.2f Tilt:%.2f deg",
+  			                       roll_deg, pitch_deg, tilt_deg);
+  		snprintf((char *)message, sizeof(message), "Row : .%2f", altitude);
+  		LoRa_Send(message, sizeof(message) - 1U, 1000U);
+
+
 }
-
-
 
 /**
   * @brief System Clock Configuration
@@ -360,8 +332,8 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLM = 12;
-  RCC_OscInitStruct.PLL.PLLN = 96;
+  RCC_OscInitStruct.PLL.PLLM = 25;
+  RCC_OscInitStruct.PLL.PLLN = 144;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
   RCC_OscInitStruct.PLL.PLLQ = 4;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
@@ -378,7 +350,7 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_3) != HAL_OK)
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
   {
     Error_Handler();
   }
@@ -441,7 +413,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
