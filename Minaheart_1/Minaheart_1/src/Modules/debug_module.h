@@ -1,0 +1,1 @@
+extern void debug_init();
