@@ -2,6 +2,7 @@
 
 void debug_init(){
     Serial.begin(115200);
+    while (!Serial);
     Serial.println("Debug enabled");
 }
 
