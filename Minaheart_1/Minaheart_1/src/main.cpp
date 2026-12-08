@@ -1,6 +1,6 @@
 //libraries
 #include <Arduino.h>
-#include <Modules/debug_module.h>
+#include <Modules/debug/debug.h>
 
 //variables
 
