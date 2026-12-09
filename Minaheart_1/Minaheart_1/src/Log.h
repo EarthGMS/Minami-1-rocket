@@ -3,10 +3,10 @@
 #include <SPI.h>
 #include <SdFat.h>
 
-class DataLog
+class Log
 {
     public:
-        DataLog();
+        Log();
         void init();
         bool write(float pressure, float altitude, bool on_pad, float time);
 

@@ -4,13 +4,13 @@
 /*class includes*/
 #include "Debug.h"
 #include "Pressure.h"
-#include "DataLog.h"
+#include "Log.h"
 #include "Altitude.h"
 #include "LaunchCheck.h"
 
 /*Class instances*/
 Pressure pressure;
-//DataLog dataLog; //Commented out because testing is not yet conducted
+//Log log; //Commented out because testing is not yet conducted
 Altitude altitude;
 LaunchCheck launchCheck;
 
@@ -20,7 +20,7 @@ void setup()
   debugInit();
   pressure.init();
   launchCheck.init();
-  //dataLog.init();
+  //log.init();
 }
 
 void loop()
@@ -29,7 +29,7 @@ void loop()
                 altitude.check(pressure.read(),launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
                 0); //time
-  //dataLog.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
+  //log.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
   delay(1000);
 }
 

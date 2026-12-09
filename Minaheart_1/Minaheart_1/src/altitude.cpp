@@ -1,16 +1,16 @@
 #include "Altitude.h"
 #include <math.h>
 #include <Arduino.h>
-float seaLevelPresure = 101325.0f;
 
 Altitude::Altitude()
 {
+    _seaLevelPresure = 101325.0f;
 }
 
 float Altitude::check(float pressure, bool isOnPad)
 {
     if (isOnPad == 1){
-        seaLevelPresure = pressure;
+        _seaLevelPresure = pressure;
     }
     else{
         return convert(pressure);
@@ -19,5 +19,5 @@ float Altitude::check(float pressure, bool isOnPad)
 
 float Altitude::convert(float pressure)
 {
-    return 44330.0 * (1.0 - pow(pressure / seaLevelPresure, 0.1903));
+    return 44330.0 * (1.0 - pow(pressure / _seaLevelPresure, 0.1903));
 }
