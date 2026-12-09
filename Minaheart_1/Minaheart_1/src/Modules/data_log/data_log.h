@@ -1,8 +1,11 @@
 #ifndef data_log_h
 #define data_log_h
+#include <SPI.h>
+#include <SdFat.h>
 
 class data_log
 {
+    
     public:
         data_log();
         void log_init();

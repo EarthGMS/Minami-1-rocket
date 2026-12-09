@@ -2,9 +2,10 @@
 #define pressure_h
 
 class pressure{
-    pressure();
-    void pressure_init();
-    float pressure_read();
+    public:
+        pressure();
+        void pressure_init();
+        float pressure_read();
 };
 
 #endif
