@@ -32,4 +32,5 @@ bool Log::write(float pressure, float altitude, bool on_pad, float time)
         file.print("Launched?: "); file.println((on_pad == 1) ? "Not launched" : "Launched");
         file.print("Time: "); file.print(time); file.println(" s");
     }
+    return 0; //Added for it to return something for a function, will be changed or revised later
 }
