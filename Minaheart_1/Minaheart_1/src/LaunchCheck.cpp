@@ -11,7 +11,7 @@ void LaunchCheck::init()
     pinMode(PA0, INPUT_PULLUP);
 }
 
-bool LaunchCheck::isOnPad()
+bool LaunchCheck::onPad()
 {
     return digitalRead(PA0);
 }

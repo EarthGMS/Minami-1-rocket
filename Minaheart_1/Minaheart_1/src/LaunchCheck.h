@@ -6,7 +6,7 @@ class LaunchCheck
     public:
         LaunchCheck();
         void init();
-        bool isOnPad();
+        bool onPad();
 };
 
 #endif

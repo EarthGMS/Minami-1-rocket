@@ -26,8 +26,8 @@ void setup()
 void loop()
 {
   debugDisplay(pressure.read(), /*pressure*/
-                altitude.check(pressure.read(),launchCheck.isOnPad()), /*altitude*/
-                launchCheck.isOnPad(), /*launch check*/
+                altitude.check(pressure.read(),launchCheck.onPad()), /*altitude*/
+                launchCheck.onPad(), /*launch check*/
                 0); //time
   //dataLog.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
   delay(1000);
