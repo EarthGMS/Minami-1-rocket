@@ -1,13 +1,19 @@
 #include "Altitude.h"
 #include <math.h>
-#define SEA_LEVEL_PRESSURE_PA 101325.0f
+#include <Arduino.h>
+float SEA_LEVEL_PRESSURE_PA = 101325.0f;
 
 altitude::altitude()
 {
 }
 
-float altitude::altitudeCheck(float pressure){
-    return readAltitude(pressure);
+float altitude::altitudeCheck(float pressure, bool isOnLaunch){
+    if (isOnLaunch == 0){
+        SEA_LEVEL_PRESSURE_PA = pressure;
+    }
+    else{
+        return readAltitude(pressure);
+    }
 }
 
 float altitude::readAltitude(float pressure){

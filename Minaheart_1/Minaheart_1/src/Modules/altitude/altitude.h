@@ -5,9 +5,10 @@ class altitude
 {
     public:
       altitude();
-      float altitudeCheck(float pressure);
+      float altitudeCheck(float pressure, bool isOnLaunch);
     private:
       float readAltitude(float pressure);
+      float calibrateZeroAlittude(float pressure);
 };
 
 #endif
