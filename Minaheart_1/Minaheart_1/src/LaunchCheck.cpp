@@ -3,7 +3,6 @@
 
 LaunchCheck::LaunchCheck()
 {
-
 }
 
 void LaunchCheck::init()

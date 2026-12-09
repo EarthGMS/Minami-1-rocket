@@ -8,7 +8,6 @@ SdFat SD;
 
 Log::Log()
 {
-
 }
 
 void Log::init()

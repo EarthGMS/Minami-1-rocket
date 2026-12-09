@@ -7,7 +7,6 @@ SPISettings bmpSettings(1000000, MSBFIRST, SPI_MODE0);
 
 Pressure::Pressure()
 {
-    
 }
 
 uint8_t bmpReadReg(uint8_t reg) 
