@@ -21,7 +21,7 @@ void setup() {
 
 void loop() {
   debug_display(BMP.pressure_read(), //pressure
-                altitudeBMP.altitudeCheck(BMP.pressure_read()), //altitude
+                altitudeBMP.altitudeCheck(BMP.pressure_read(),rocketLaunchCheck1.isOnPad()), //altitude
                 rocketLaunchCheck1.isOnPad(), //launch check
                 0); //time
   //microSD.writeLogEntry(BMP.pressure_read(), altitudeBMP.altitudeCheck(BMP.pressure_read()), 0, 0);
