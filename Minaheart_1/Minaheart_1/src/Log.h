@@ -11,8 +11,8 @@ class Log
         bool write(float pressure, float altitude, bool on_pad, float time);
 
     private:
-        SPIClass sdSPI{PB15, PB14, PB13};
-        SdFat SD;
+        SPIClass spiClass{PB15, PB14, PB13};
+        SdFat sdFat;
 };
 
 #endif
