@@ -3,8 +3,6 @@
 #include "Log.h"
 
 #define SD_CS PB13
-SPIClass spiClass2(PB15, PB14, PB13);
-SdFat sdFat;
 
 Log::Log()
 {
