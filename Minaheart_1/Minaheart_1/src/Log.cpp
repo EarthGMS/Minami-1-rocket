@@ -3,7 +3,7 @@
 #include "Log.h"
 
 #define SD_CS PB13
-SPIClass spiClass(PB15, PB14, PB13);
+SPIClass spiClass2(PB15, PB14, PB13);
 SdFat sdFat;
 
 Log::Log()
@@ -14,9 +14,9 @@ void Log::init()
 {
     pinMode(SD_CS, OUTPUT); //SD card CS setup
     digitalWrite(SD_CS, HIGH); //Chip set HIGH (Not choosing it)
-    spiClass.begin(); //Set up SD card
+    spiClass2.begin(); //Set up SD card
 
-    SdSpiConfig config(SD_CS, DEDICATED_SPI, SD_SCK_MHZ(10), &spiClass); //Config the SD SPI
+    SdSpiConfig config(SD_CS, DEDICATED_SPI, SD_SCK_MHZ(10), &spiClass2); //Config the SD SPI
     if (!sdFat.begin(config)) { //Check if the config is successful
         Serial.println("SD initialization failed");
     }
