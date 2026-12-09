@@ -1,10 +1,10 @@
 #ifndef altitude_h
 #define altitude_h
 
-class altitude
+class Altitude
 {
     public:
-      altitude();
+      Altitude();
       float altitudeCheck(float pressure, bool isOnLaunch);
     private:
       float readAltitude(float pressure);

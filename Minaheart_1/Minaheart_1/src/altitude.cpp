@@ -3,11 +3,11 @@
 #include <Arduino.h>
 float SEA_LEVEL_PRESSURE_PA = 101325.0f;
 
-altitude::altitude()
+Altitude::Altitude()
 {
 }
 
-float altitude::altitudeCheck(float pressure, bool isOnPad){
+float Altitude::altitudeCheck(float pressure, bool isOnPad){
     if (isOnPad == 1){
         SEA_LEVEL_PRESSURE_PA = pressure;
     }
@@ -16,6 +16,6 @@ float altitude::altitudeCheck(float pressure, bool isOnPad){
     }
 }
 
-float altitude::readAltitude(float pressure){
+float Altitude::readAltitude(float pressure){
     return 44330.0 * (1.0 - pow(pressure / SEA_LEVEL_PRESSURE_PA, 0.1903));
 }
