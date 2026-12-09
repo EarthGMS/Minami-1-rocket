@@ -1,6 +1,6 @@
 #include <SPI.h>
-#include "Log.h"
 #include <SdFat.h>
+#include "Log.h"
 
 #define SD_CS PB13
 SPIClass sdSPI(PB15, PB14, PB13);

@@ -1,6 +1,7 @@
-#include "Altitude.h"
 #include <math.h>
-#include <Arduino.h>
+
+/*file includes*/
+#include "Altitude.h"
 
 Altitude::Altitude()
 {
