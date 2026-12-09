@@ -1,14 +1,17 @@
 #include <Arduino.h>
 #include "LaunchCheck.h"
 
-LaunchCheck::LaunchCheck(){
+LaunchCheck::LaunchCheck()
+{
 
 }
 
-void LaunchCheck::init(){
+void LaunchCheck::init()
+{
     pinMode(PA0, INPUT_PULLUP);
 }
 
-bool LaunchCheck::isOnPad(){
+bool LaunchCheck::isOnPad()
+{
     return digitalRead(PA0);
 }

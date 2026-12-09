@@ -7,7 +7,7 @@ class Altitude
       Altitude();
       float check(float pressure, bool isOnLaunch);
     private:
-      float readAltitude(float pressure);
+      float convert(float pressure);
 };
 
 #endif

@@ -1,7 +1,8 @@
 #ifndef launch_check_h
 #define launch_check_h
 
-class LaunchCheck{
+class LaunchCheck
+{
     public:
         LaunchCheck();
         void init();

@@ -5,11 +5,10 @@
 
 class DataLog
 {
-    
     public:
         DataLog();
         void init();
-        bool writeLogEntry(float pressure, float altitude, bool on_pad, float time);
+        bool write(float pressure, float altitude, bool on_pad, float time);
 
     private:
         SPIClass sdSPI{PB15, PB14, PB13};

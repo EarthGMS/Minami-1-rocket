@@ -8,23 +8,26 @@
 
 //variables
 Pressure pressure;
-//data_log microSD;
+//DataLog dataLog;
 Altitude altitude;
 LaunchCheck launchCheck;
 
-void setup() {
+void setup()
+{
+  //Initialize modules
   DebugInit();
   pressure.init();
   launchCheck.init();
-  //microSD.log_init();
+  //dataLog.log_init();
 }
 
-void loop() {
+void loop()
+{
   DebugDisplay(pressure.read(), //pressure
                 altitude.check(pressure.read(),launchCheck.isOnPad()), //altitude
                 launchCheck.isOnPad(), //launch check
                 0); //time
-  //microSD.writeLogEntry(BMP.pressure_read(), altitudeBMP.altitudeCheck(BMP.pressure_read()), 0, 0);
+  //dataLog.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
   delay(1000);
 }
 

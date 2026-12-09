@@ -10,7 +10,8 @@ Pressure::Pressure()
     
 }
 
-uint8_t bmpReadReg(uint8_t reg) {
+uint8_t bmpReadReg(uint8_t reg) 
+{
     bmpSPI.beginTransaction(bmpSettings);
     digitalWrite(BMP_CS, LOW);
     bmpSPI.transfer(reg | 0x80);
@@ -20,7 +21,8 @@ uint8_t bmpReadReg(uint8_t reg) {
     return value;
 }
 
-void bmpWriteReg(uint8_t reg, uint8_t value) {
+void bmpWriteReg(uint8_t reg, uint8_t value) 
+{
     bmpSPI.beginTransaction(bmpSettings);
     digitalWrite(BMP_CS, LOW);
     bmpSPI.transfer(reg & 0x7F);
@@ -29,7 +31,8 @@ void bmpWriteReg(uint8_t reg, uint8_t value) {
     bmpSPI.endTransaction();
 }
 
-void bmpBurstRead(uint8_t startReg, uint8_t* buf, uint8_t len) {
+void bmpBurstRead(uint8_t startReg, uint8_t* buf, uint8_t len) 
+{
     bmpSPI.beginTransaction(bmpSettings);
     digitalWrite(BMP_CS, LOW);
     bmpSPI.transfer(startReg | 0x80);
@@ -54,7 +57,8 @@ void Pressure::init()
     bmpWriteReg(0x37, 0x03); // Run in continuous sampling mode
 }
 
-float Pressure::read(){
+float Pressure::read()
+{
     uint8_t buf[3];
     bmpBurstRead(0x20, buf, 3);
     int32_t rawPress = ((int32_t)buf[2] << 16) | ((int32_t)buf[1] << 8) | buf[0];

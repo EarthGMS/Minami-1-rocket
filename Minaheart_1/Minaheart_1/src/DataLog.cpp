@@ -23,7 +23,7 @@ void DataLog::init()
     }
 }
 
-bool DataLog::writeLogEntry(float pressure, float altitude, bool on_pad, float time)
+bool DataLog::write(float pressure, float altitude, bool on_pad, float time)
 {
     File log = SD.open("flight_today.csv", FILE_WRITE);
     if (log) {
