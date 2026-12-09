@@ -1,5 +1,5 @@
-#ifndef DataLog_h
-#define DataLog_h
+#ifndef Log_h
+#define Log_h
 #include <SPI.h>
 #include <SdFat.h>
 

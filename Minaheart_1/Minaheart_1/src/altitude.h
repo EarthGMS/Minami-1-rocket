@@ -1,5 +1,5 @@
-#ifndef altitude_h
-#define altitude_h
+#ifndef Altitude_h
+#define Altitude_h
 
 class Altitude
 {

@@ -1,5 +1,5 @@
-#ifndef launch_check_h
-#define launch_check_h
+#ifndef LaunchCheck_h
+#define LaunchCheck_h
 
 class LaunchCheck
 {

@@ -1,5 +1,5 @@
-#ifndef pressure_h
-#define pressure_h
+#ifndef Prressure_h
+#define Pressure_h
 
 class Pressure{
     public:
