@@ -1,2 +1,2 @@
-extern void DebugInit();
-extern void DebugDisplay(float pressure, float altitude, bool on_pad, float time);
+extern void debugInit();
+extern void debugDisplay(float pressure, float altitude, bool on_pad, float time);

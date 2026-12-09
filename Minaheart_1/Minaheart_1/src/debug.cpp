@@ -1,13 +1,13 @@
 #include <Arduino.h>
 
-void DebugInit()
+void debugInit()
 {
     Serial.begin(115200);
     while (!Serial);
     Serial.println("Debug enabled");
 }
 
-void DebugDisplay(float pressure, float altitude, bool on_pad, float time)
+void debugDisplay(float pressure, float altitude, bool on_pad, float time)
 {
     Serial.print("Pressure: "); Serial.print(pressure); Serial.println(" Pa");
     Serial.print("Altitude: "); Serial.print(altitude); Serial.println(" m");
