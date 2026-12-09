@@ -1,17 +1,17 @@
 #include <SPI.h>
-#include "data_log.h"
+#include "DataLog.h"
 #include <SdFat.h>
 
 #define SD_CS PB13
 SPIClass sdSPI(PB15, PB14, PB13);
 SdFat SD;
 
-data_log::data_log()
+DataLog::DataLog()
 {
 
 }
 
-void data_log::log_init()
+void DataLog::init()
 {
     pinMode(SD_CS, OUTPUT); //SD card CS setup
     digitalWrite(SD_CS, HIGH); //Chip set HIGH (Not choosing it)
@@ -23,7 +23,7 @@ void data_log::log_init()
     }
 }
 
-bool data_log::writeLogEntry(float pressure, float altitude, bool on_pad, float time)
+bool DataLog::writeLogEntry(float pressure, float altitude, bool on_pad, float time)
 {
     File log = SD.open("flight_today.csv", FILE_WRITE);
     if (log) {

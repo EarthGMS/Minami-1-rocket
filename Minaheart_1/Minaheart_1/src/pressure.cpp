@@ -5,7 +5,7 @@ SPIClass bmpSPI(PA7, PA6, PA5);
 SPISettings bmpSettings(1000000, MSBFIRST, SPI_MODE0);
 #define BMP_CS PA4
 
-pressure::pressure()
+Pressure::Pressure()
 {
     
 }
@@ -38,7 +38,7 @@ void bmpBurstRead(uint8_t startReg, uint8_t* buf, uint8_t len) {
     bmpSPI.endTransaction();
 }
 
-void pressure::pressure_init()
+void Pressure::init()
 {
     //Pressure sensor setup
     pinMode(BMP_CS, OUTPUT);
@@ -54,7 +54,7 @@ void pressure::pressure_init()
     bmpWriteReg(0x37, 0x03); // Run in continuous sampling mode
 }
 
-float pressure::pressure_read(){
+float Pressure::read(){
     uint8_t buf[3];
     bmpBurstRead(0x20, buf, 3);
     int32_t rawPress = ((int32_t)buf[2] << 16) | ((int32_t)buf[1] << 8) | buf[0];

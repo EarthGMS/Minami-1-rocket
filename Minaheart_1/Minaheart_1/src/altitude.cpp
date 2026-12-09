@@ -7,7 +7,7 @@ Altitude::Altitude()
 {
 }
 
-float Altitude::altitudeCheck(float pressure, bool isOnPad){
+float Altitude::check(float pressure, bool isOnPad){
     if (isOnPad == 1){
         SEA_LEVEL_PRESSURE_PA = pressure;
     }

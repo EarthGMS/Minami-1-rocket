@@ -1,14 +1,14 @@
-#ifndef data_log_h
-#define data_log_h
+#ifndef DataLog_h
+#define DataLog_h
 #include <SPI.h>
 #include <SdFat.h>
 
-class data_log
+class DataLog
 {
     
     public:
-        data_log();
-        void log_init();
+        DataLog();
+        void init();
         bool writeLogEntry(float pressure, float altitude, bool on_pad, float time);
 
     private:

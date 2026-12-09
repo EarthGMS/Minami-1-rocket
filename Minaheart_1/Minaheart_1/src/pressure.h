@@ -1,11 +1,11 @@
 #ifndef pressure_h
 #define pressure_h
 
-class pressure{
+class Pressure{
     public:
-        pressure();
-        void pressure_init();
-        float pressure_read();
+        Pressure();
+        void init();
+        float read();
 };
 
 #endif

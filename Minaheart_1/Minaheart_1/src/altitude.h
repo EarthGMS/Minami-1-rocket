@@ -5,7 +5,7 @@ class Altitude
 {
     public:
       Altitude();
-      float altitudeCheck(float pressure, bool isOnLaunch);
+      float check(float pressure, bool isOnLaunch);
     private:
       float readAltitude(float pressure);
 };

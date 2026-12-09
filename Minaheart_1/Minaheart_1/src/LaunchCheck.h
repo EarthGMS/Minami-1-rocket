@@ -1,10 +1,10 @@
 #ifndef launch_check_h
 #define launch_check_h
 
-class launch_check{
+class LaunchCheck{
     public:
-        launch_check();
-        void launch_init();
+        LaunchCheck();
+        void init();
         bool isOnPad();
 };
 

@@ -1,28 +1,28 @@
 //libraries
 #include <Arduino.h>
-#include <debug.h>
-#include <pressure.h>
-#include <data_log.h>
-#include <altitude.h>
-#include <rocket_launch_check.h>
+#include <Debug.h>
+#include <Pressure.h>
+#include <DataLog.h>
+#include <Altitude.h>
+#include <LaunchCheck.h>
 
 //variables
-pressure BMP;
+Pressure pressure;
 //data_log microSD;
-Altitude altitudeBMP;
-launch_check rocketLaunchCheck1;
+Altitude altitude;
+LaunchCheck launchCheck;
 
 void setup() {
-  debug_init();
-  BMP.pressure_init();
-  rocketLaunchCheck1.launch_init();
+  DebugInit();
+  pressure.init();
+  launchCheck.init();
   //microSD.log_init();
 }
 
 void loop() {
-  debug_display(BMP.pressure_read(), //pressure
-                altitudeBMP.altitudeCheck(BMP.pressure_read(),rocketLaunchCheck1.isOnPad()), //altitude
-                rocketLaunchCheck1.isOnPad(), //launch check
+  DebugDisplay(pressure.read(), //pressure
+                altitude.check(pressure.read(),launchCheck.isOnPad()), //altitude
+                launchCheck.isOnPad(), //launch check
                 0); //time
   //microSD.writeLogEntry(BMP.pressure_read(), altitudeBMP.altitudeCheck(BMP.pressure_read()), 0, 0);
   delay(1000);
