@@ -1,9 +1,9 @@
 #include <SPI.h>
 #include "pressure.h"
+#define BMP_CS PA4
 
 SPIClass bmpSPI(PA7, PA6, PA5);
 SPISettings bmpSettings(1000000, MSBFIRST, SPI_MODE0);
-#define BMP_CS PA4
 
 Pressure::Pressure()
 {
