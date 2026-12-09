@@ -8,7 +8,7 @@ class Altitude
       float check(float pressure, bool isOnLaunch);
     private:
       float convert(float pressure);
-      float _seaLevelPresure = 101325.0f;
+      float _launchSitePressure = 101325.0f;
 };
 
 #endif
