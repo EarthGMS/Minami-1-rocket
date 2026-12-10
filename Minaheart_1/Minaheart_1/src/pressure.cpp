@@ -2,42 +2,11 @@
 #include "pressure.h"
 #define BMP_CS PA4
 
-SPIClass spiClass1(PA7, PA6, PA5);
+SPIClass _spiClass(PA7, PA6, PA5);
 SPISettings spiSettings(1000000, MSBFIRST, SPI_MODE0);
 
 Pressure::Pressure()
 {
-}
-
-uint8_t bmpReadReg(uint8_t reg) 
-{
-    spiClass1.beginTransaction(spiSettings);
-    digitalWrite(BMP_CS, LOW);
-    spiClass1.transfer(reg | 0x80);
-    uint8_t value = spiClass1.transfer(0x00);
-    digitalWrite(BMP_CS, HIGH);
-    spiClass1.endTransaction();
-    return value;
-}
-
-void bmpWriteReg(uint8_t reg, uint8_t value) 
-{
-    spiClass1.beginTransaction(spiSettings);
-    digitalWrite(BMP_CS, LOW);
-    spiClass1.transfer(reg & 0x7F);
-    spiClass1.transfer(value);
-    digitalWrite(BMP_CS, HIGH);
-    spiClass1.endTransaction();
-}
-
-void bmpBurstRead(uint8_t startReg, uint8_t* buf, uint8_t len) 
-{
-    spiClass1.beginTransaction(spiSettings);
-    digitalWrite(BMP_CS, LOW);
-    spiClass1.transfer(startReg | 0x80);
-    for (uint8_t i = 0; i < len; i++) buf[i] = spiClass1.transfer(0x00);
-    digitalWrite(BMP_CS, HIGH);
-    spiClass1.endTransaction();
 }
 
 void Pressure::init()
@@ -45,7 +14,7 @@ void Pressure::init()
     //Pressure sensor setup
     pinMode(BMP_CS, OUTPUT);
     digitalWrite(BMP_CS, HIGH); //Chip set HIGH (Not choosing it)
-    spiClass1.begin(); //Set up SPI
+    _spiClass.begin(); //Set up SPI
     
     bmpReadReg(0x01); // Dummy read to force the BMP580 chip into SPI communication mode
     delay(10);
@@ -63,4 +32,35 @@ float Pressure::read()
     int32_t rawPress = ((int32_t)buf[2] << 16) | ((int32_t)buf[1] << 8) | buf[0];
     if (rawPress & 0x800000) rawPress |= 0xFF000000;
     return (double)rawPress / 64.0; //Converts to raw pressure because raw pressure is 1/64 per count value
+}
+
+uint8_t Pressure::bmpReadReg(uint8_t reg) 
+{
+    _spiClass.beginTransaction(spiSettings);
+    digitalWrite(BMP_CS, LOW);
+    _spiClass.transfer(reg | 0x80);
+    uint8_t value = _spiClass.transfer(0x00);
+    digitalWrite(BMP_CS, HIGH);
+    _spiClass.endTransaction();
+    return value;
+}
+
+void Pressure::bmpWriteReg(uint8_t reg, uint8_t value) 
+{
+    _spiClass.beginTransaction(spiSettings);
+    digitalWrite(BMP_CS, LOW);
+    _spiClass.transfer(reg & 0x7F);
+    _spiClass.transfer(value);
+    digitalWrite(BMP_CS, HIGH);
+    _spiClass.endTransaction();
+}
+
+void Pressure::bmpBurstRead(uint8_t startReg, uint8_t* buf, uint8_t len) 
+{
+    _spiClass.beginTransaction(spiSettings);
+    digitalWrite(BMP_CS, LOW);
+    _spiClass.transfer(startReg | 0x80);
+    for (uint8_t i = 0; i < len; i++) buf[i] = _spiClass.transfer(0x00);
+    digitalWrite(BMP_CS, HIGH);
+    _spiClass.endTransaction();
 }
