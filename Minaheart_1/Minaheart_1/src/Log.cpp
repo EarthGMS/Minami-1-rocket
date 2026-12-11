@@ -1,33 +1,65 @@
 #include <SPI.h>
 #include <SdFat.h>
 #include "Log.h"
-
-#define SD_CS PB13
+#include "PortPins.h"
 
 Log::Log()
 {
 }
 
-void Log::init()
+bool Log::init()
 {
-    pinMode(SD_CS, OUTPUT); //SD card CS setup
-    digitalWrite(SD_CS, HIGH); //Chip set HIGH (Not choosing it)
-    _spiClass.begin(); //Set up SD card
+    // Configure chip select for the SD card
+    pinMode(PIN_SD_CS, OUTPUT);
+    digitalWrite(PIN_SD_CS, HIGH); //CS set HIGH (Not selecting it, that requires a LOW)
 
-    SdSpiConfig config(SD_CS, DEDICATED_SPI, SD_SCK_MHZ(10), &_spiClass); //Config the SD SPI
-    if (!_sdFat.begin(config)) { //Check if the config is successful
+    // Set up SDI for the SD card
+    _spiClass.begin(); 
+    SdSpiConfig config(PIN_SD_CS, DEDICATED_SPI, SD_SCK_MHZ(10), &_spiClass);
+
+    // Initialise the SD card file system
+    if (!_sdFat.begin(config)) {
         Serial.println("SD initialization failed");
+        _initialized = false;
+        return false;
     }
+
+    // Create file if missing, or append to end if it already exists
+    if (!_dataFile.open(_dataFileName, O_WRONLY | O_CREAT | O_APPEND)) {
+        Serial.println("Failed to open " + String(_dataFileName));
+        _initialized = false;
+        return false;
+    }
+
+    // Write CSV column headers only if the file is brand new (0 bytes)
+    if (_dataFile.fileSize() == 0) {
+        _dataFile.println("Time_s,Pressure_Pa,Altitude_m,On pad");
+    }
+
+    // Immediately register the file (and optional header) on the SD card
+    if (!_dataFile.sync()) {
+        Serial.println("Initial sync failed");
+        _initialized = false;
+        return false;
+    }
+
+    _initialized = true;
+    return true;
 }
 
 bool Log::write(float pressure, float altitude, bool on_pad, float time)
 {
-    File file = _sdFat.open("flight_today.csv", FILE_WRITE);
-    if (file) {
-        file.print("Pressure: "); file.print(pressure); file.println(" Pa");
-        file.print("Altitude: "); file.print(altitude); file.println(" m");
-        file.print("Launched?: "); file.println((on_pad == 1) ? "Not launched" : "Launched");
-        file.print("Time: "); file.print(time); file.println(" s");
-    }
-    return false; //Added for it to return something for a function, will be changed or revised later
+    if(!_initialized) return false;
+
+    // Format as a single comma-separated row for .csv compatibility
+    _dataFile.print(time, 2);
+    _dataFile.print(",");
+    _dataFile.print(pressure, 2);
+    _dataFile.print(",");
+    _dataFile.print(altitude, 2);
+    _dataFile.print(",");
+    _dataFile.println((on_pad) ? "On Pad" : "Not on pad");
+
+    // Flush RAM buffer and update FAT table so data survives sudden power loss
+    return _dataFile.sync();
 }

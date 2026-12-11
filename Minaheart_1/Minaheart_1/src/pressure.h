@@ -1,8 +1,8 @@
-#ifndef Prressure_h
+#ifndef Pressure_h
 #define Pressure_h
-
 #include <Arduino.h>
 #include <SPI.h>
+#include "PortPins.h"
 
 class Pressure{
     public:
@@ -10,7 +10,7 @@ class Pressure{
         void init();
         float read();
     private:
-        SPIClass _spiClass = SPIClass(PA7, PA6, PA5);
+        SPIClass _spiClass = SPIClass(PIN_BMP_MOSI, PIN_BMP_MISO, PIN_BMP_SCK);
         SPISettings _spiSettings = SPISettings(1000000, MSBFIRST, SPI_MODE0);
         uint8_t bmpReadReg(uint8_t reg);
         void bmpWriteReg(uint8_t reg, uint8_t value);

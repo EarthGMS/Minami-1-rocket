@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "LaunchCheck.h"
+#include "PortPins.h"
 
 LaunchCheck::LaunchCheck()
 {
@@ -7,10 +8,10 @@ LaunchCheck::LaunchCheck()
 
 void LaunchCheck::init()
 {
-    pinMode(PA0, INPUT_PULLUP);
+    pinMode(PIN_LAUNCH_SW, INPUT_PULLUP);
 }
 
 bool LaunchCheck::onPad()
 {
-    return digitalRead(PA0);
+    return digitalRead(PIN_LAUNCH_SW);
 }
