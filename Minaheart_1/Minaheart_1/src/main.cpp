@@ -14,6 +14,12 @@ Pressure pressure;
 Altitude altitude;
 LaunchCheck launchCheck;
 
+/*variables*/
+const unsigned long minimumTimeGap = 1000;
+unsigned long currentTimeGap = 0;
+unsigned long lastTimeGap = 0;
+
+
 void setup()
 {
   /*Initialize modules*/
@@ -25,11 +31,15 @@ void setup()
 
 void loop()
 {
-  debugDisplay(pressure.read(), /*pressure*/
+  currentTimeGap = millis();
+  if((currentTimeGap - lastTimeGap) > minimumTimeGap)
+  {
+    debugDisplay(pressure.read(), /*pressure*/
                 altitude.check(pressure.read(),launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
                 0); //time
-  //log.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
-  delay(1000);
+    //log.write(pressure.read(), altitude.check(BMP.pressure_read()), 0, 0);
+    lastTimeGap = millis();
+  }
 }
 
