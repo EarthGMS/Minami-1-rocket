@@ -10,9 +10,9 @@ Altitude::Altitude()
 
 float Altitude::check(float pressure, bool isOnPad)
 {
-    if (isOnPad == 1){
-        _launchSitePressure = pressure;
-    }
+    //if (isOnPad == 1){
+    //    _launchSitePressure = pressure;
+    //}
     return convert(pressure);
 }
 
