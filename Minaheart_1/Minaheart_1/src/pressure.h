@@ -4,6 +4,8 @@
 #include <SPI.h>
 #include "PortPins.h"
 
+// #define PRESSURE_SIMULATED // comment out this line to run with a real sensor
+
 class Pressure{
     public:
         Pressure();

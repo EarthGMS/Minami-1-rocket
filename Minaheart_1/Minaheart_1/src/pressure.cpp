@@ -8,6 +8,9 @@ Pressure::Pressure()
 
 void Pressure::init()
 {
+    #ifdef PRESSURE_SIMULATED
+        return;
+    #endif
     //Pressure sensor setup
     pinMode(PIN_BMP_CS, OUTPUT);
     digitalWrite(PIN_BMP_CS, HIGH); //Chip set HIGH (Not choosing it)
@@ -24,6 +27,9 @@ void Pressure::init()
 
 float Pressure::read()
 {
+    #ifdef PRESSURE_SIMULATED
+        return 101325.0;
+    #endif    
     uint8_t buf[3];
     bmpBurstRead(0x20, buf, 3);
     int32_t rawPress = ((int32_t)buf[2] << 16) | ((int32_t)buf[1] << 8) | buf[0];
@@ -33,7 +39,7 @@ float Pressure::read()
 
 uint8_t Pressure::bmpReadReg(uint8_t reg) 
 {
-    _spiClass.beginTransaction(_spiSettings);
+    Pressure::_spiClass.beginTransaction(_spiSettings);
     digitalWrite(PIN_BMP_CS, LOW);
     _spiClass.transfer(reg | 0x80);
     uint8_t value = _spiClass.transfer(0x00);
