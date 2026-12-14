@@ -14,11 +14,6 @@ DataLog dataLog; //Commented out because testing is not yet conducted
 Altitude altitude;
 LaunchCheck launchCheck;
 
-/*variables*/
-const unsigned long minimumTimeGap = 1000;
-unsigned long currentTimeGap = 0;
-unsigned long lastTimeGap = 0;
-
 
 void setup()
 {
@@ -31,18 +26,26 @@ void setup()
 
 void loop()
 {
-  currentTimeGap = millis();
-  if((currentTimeGap - lastTimeGap) > minimumTimeGap)
+  /*local variables*/
+  const uint64_t _minMsGap = 1000; //put static to keep its value
+  uint64_t _currentMs;
+  static uint64_t _lastMs;
+
+  _currentMs = millis();
+  if((_currentMs - _lastMs) >= _minMsGap)
   {
-    debugDisplay(pressure.read(), /*pressure*/
-                altitude.check(pressure.read(),launchCheck.onPad()), /*altitude*/
+    float _pressureValue = pressure.read();
+    _currentMs = millis();
+    debugDisplay(_pressureValue, /*pressure*/
+                altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
-                millis() - lastTimeGap); //time
-    dataLog.write(pressure.read(), /*pressure*/
-                altitude.check(pressure.read(),launchCheck.onPad()), /*altitude*/
+                _currentMs - _lastMs); /*time gap*/
+        
+    dataLog.write(_pressureValue, /*pressure*/
+                altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
-                millis() - lastTimeGap);
-    lastTimeGap = millis();
+                _currentMs); /*elapsed time*/
+    _lastMs = millis();
   }
 }
 
