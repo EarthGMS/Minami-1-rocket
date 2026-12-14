@@ -43,6 +43,7 @@ bool DataLog::init()
         return false;
     }
 
+    Serial.println("microSD initialization successful");
     _initialized = true;
     return true;
 }
