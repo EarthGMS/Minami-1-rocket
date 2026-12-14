@@ -1,13 +1,13 @@
 #include <SPI.h>
 #include <SdFat.h>
-#include "Log.h"
+#include "DataLog.h"
 #include "PortPins.h"
 
-Log::Log()
+DataLog::DataLog()
 {
 }
 
-bool Log::init()
+bool DataLog::init()
 {
     // Configure chip select for the SD card
     pinMode(PIN_SD_CS, OUTPUT);
@@ -47,7 +47,7 @@ bool Log::init()
     return true;
 }
 
-bool Log::write(float pressure, float altitude, bool on_pad, float time)
+bool DataLog::write(float pressure, float altitude, bool on_pad, float time)
 {
     if(!_initialized) return false;
 

@@ -1,13 +1,13 @@
-#ifndef Log_h
-#define Log_h
+#ifndef DataLog_h
+#define DataLog_h
 #include <SPI.h>
 #include <SdFat.h>
 #include "PortPins.h"
 
-class Log
+class DataLog
 {
     public:
-        Log();
+        DataLog();
         bool init(); // Returns false if init failed
         bool write(float pressure, float altitude, bool on_pad, float time);
 
