@@ -8,9 +8,6 @@ Pressure::Pressure()
 
 void Pressure::init()
 {
-    #ifdef PRESSURE_SIMULATED
-        return;
-    #endif
     //Pressure sensor setup
     pinMode(PIN_BMP_CS, OUTPUT);
     digitalWrite(PIN_BMP_CS, HIGH); //Chip set HIGH (Not choosing it)
@@ -26,15 +23,26 @@ void Pressure::init()
 }
 
 float Pressure::read()
-{
-    #ifdef PRESSURE_SIMULATED
-        return 101325.0;
-    #endif    
+{  
     uint8_t buf[3];
     bmpBurstRead(0x20, buf, 3);
     int32_t rawPress = ((int32_t)buf[2] << 16) | ((int32_t)buf[1] << 8) | buf[0];
     if (rawPress & 0x800000) rawPress |= 0xFF000000;
     return rawPress / 64.0; //Converts to raw pressure because raw pressure is 1/64 per count value
+}
+
+float Pressure::readTemperature()
+{
+    uint8_t buf[3];
+    bmpBurstRead(0x1D, buf, 3);
+
+    int32_t rawTemp = ((int32_t)buf[2] << 16) |
+                      ((int32_t)buf[1] << 8) |
+                      buf[0];
+
+    if (rawTemp & 0x800000) rawTemp |= 0xFF000000;
+
+    return rawTemp / 65536.0;
 }
 
 uint8_t Pressure::bmpReadReg(uint8_t reg) 

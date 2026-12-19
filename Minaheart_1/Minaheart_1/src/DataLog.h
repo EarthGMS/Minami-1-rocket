@@ -9,7 +9,7 @@ class DataLog
     public:
         DataLog();
         bool init(); // Returns false if init failed
-        bool write(float pressure, float altitude, bool on_pad, float time);
+        bool write(float pressure, float altitude, bool on_pad, float time, float temperature);
 
     private:
         SPIClass _spiClass{PIN_SD_MOSI, PIN_SD_MISO, PIN_SD_SCK};

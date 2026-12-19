@@ -35,16 +35,19 @@ void loop()
   if((_currentMs - _lastMs) >= _minMsGap)
   {
     float _pressureValue = pressure.read();
+    float temperatureValue = pressure.readTemperature();
     _currentMs = millis();
     debugDisplay(_pressureValue, /*pressure*/
                 altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
-                _currentMs - _lastMs); /*time gap*/
+                _currentMs - _lastMs, /*time gap*/
+                temperatureValue); /* temperature */
         
     dataLog.write(_pressureValue, /*pressure*/
                 altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
                 launchCheck.onPad(), /*launch check*/
-                _currentMs); /*elapsed time*/
+                _currentMs, /*elapsed time*/
+                temperatureValue); /* temperature */
     _lastMs = millis();
   }
 }
