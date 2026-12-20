@@ -7,6 +7,7 @@
 #include "DataLog.h"
 #include "Altitude.h"
 #include "LaunchCheck.h"
+#include "PortPins.h"
 
 /*Class instances*/
 Pressure pressure;
@@ -18,7 +19,7 @@ LaunchCheck launchCheck;
 void setup()
 {
   /*Initialize modules*/
-  debugInit();
+  //debugInit();
   pressure.init();
   launchCheck.init();
   dataLog.init();
@@ -36,10 +37,10 @@ void loop()
   {
     float _pressureValue = pressure.read();
     _currentMs = millis();
-    debugDisplay(_pressureValue, /*pressure*/
-                altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
-                launchCheck.onPad(), /*launch check*/
-                _currentMs - _lastMs); /*time gap*/
+    //debugDisplay(_pressureValue, /*pressure*/
+    //            altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/
+    //            launchCheck.onPad(), /*launch check*/
+    //            _currentMs - _lastMs); /*time gap*/
         
     dataLog.write(_pressureValue, /*pressure*/
                 altitude.check(_pressureValue, launchCheck.onPad()), /*altitude*/

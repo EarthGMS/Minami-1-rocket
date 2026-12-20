@@ -5,6 +5,7 @@ void debugInit()
     Serial.begin(115200);
     while (!Serial);
     Serial.println("Debug enabled");
+    
 }
 
 void debugDisplay(float pressure, float altitude, bool on_pad, float time)

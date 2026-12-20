@@ -45,6 +45,8 @@ bool DataLog::init()
 
     Serial.println("microSD initialization successful");
     _initialized = true;
+    pinMode(PIN_LED_ONBOARD, OUTPUT);
+    digitalWrite(PIN_LED_ONBOARD, 0);
     return true;
 }
 
