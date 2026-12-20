@@ -3,6 +3,9 @@
 #include "DataLog.h"
 #include "PortPins.h"
 
+#define DEBUG_LED_ON 0
+#define DEBUG_LED_OFF 1
+
 DataLog::DataLog()
 {
 }
@@ -46,7 +49,7 @@ bool DataLog::init()
     Serial.println("microSD initialization successful");
     _initialized = true;
     pinMode(PIN_LED_ONBOARD, OUTPUT);
-    digitalWrite(PIN_LED_ONBOARD, 0);
+    digitalWrite(PIN_LED_ONBOARD, DEBUG_LED_ON);
     return true;
 }
 
@@ -64,6 +67,11 @@ bool DataLog::write(float pressure, float altitude, bool on_pad, float time, flo
     _dataFile.print((on_pad) ? "On Pad" : "Not on pad");
     _dataFile.print(",");
     _dataFile.println(temperature);
+
+    // Flash LED to indicate the code is running
+    digitalWrite(PIN_LED_ONBOARD, DEBUG_LED_ON); // Does nothing first time after call to DataLog::init() which turned it on
+    delay(10);
+    digitalWrite(PIN_LED_ONBOARD, DEBUG_LED_OFF);
 
     // Flush RAM buffer and update FAT table so data survives sudden power loss
     return _dataFile.sync();
