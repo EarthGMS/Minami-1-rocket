@@ -33,7 +33,7 @@ bool DataLog::init()
 
     // Write CSV column headers only if the file is brand new (0 bytes)
     if (_dataFile.fileSize() == 0) {
-        _dataFile.println("Time_s,Pressure_Pa,Altitude_m,On pad");
+        _dataFile.println("Time_s,Pressure_Pa,Altitude_m,On pad,Temperature_C");
     }
 
     // Immediately register the file (and optional header) on the SD card
@@ -50,7 +50,7 @@ bool DataLog::init()
     return true;
 }
 
-bool DataLog::write(float pressure, float altitude, bool on_pad, float time)
+bool DataLog::write(float pressure, float altitude, bool on_pad, float time, float temperature)
 {
     if(!_initialized) return false;
 
@@ -61,7 +61,9 @@ bool DataLog::write(float pressure, float altitude, bool on_pad, float time)
     _dataFile.print(",");
     _dataFile.print(altitude, 2);
     _dataFile.print(",");
-    _dataFile.println((on_pad) ? "On Pad" : "Not on pad");
+    _dataFile.print((on_pad) ? "On Pad" : "Not on pad");
+    _dataFile.print(",");
+    _dataFile.println(temperature);
 
     // Flush RAM buffer and update FAT table so data survives sudden power loss
     return _dataFile.sync();

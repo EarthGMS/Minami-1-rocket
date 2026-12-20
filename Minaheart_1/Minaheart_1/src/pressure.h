@@ -4,13 +4,12 @@
 #include <SPI.h>
 #include "PortPins.h"
 
-// #define PRESSURE_SIMULATED // comment out this line to run with a real sensor
-
 class Pressure{
     public:
         Pressure();
         void init();
         float read();
+        float readTemperature();
     private:
         SPIClass _spiClass = SPIClass(PIN_BMP_MOSI, PIN_BMP_MISO, PIN_BMP_SCK);
         SPISettings _spiSettings = SPISettings(1000000, MSBFIRST, SPI_MODE0);
